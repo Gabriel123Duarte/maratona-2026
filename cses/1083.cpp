@@ -24,7 +24,7 @@ int main(){
 		ok[x] = 1;
 	}
 	for(int i = 1; i <= n; i++)
-		if(!ok[i])
+		if(!ok[i]) 
 			cout << i << endl;
 	return 0;
 }

@@ -18,18 +18,18 @@ typedef pair<int, int> ii;
 
 #define maxn 200010
 
-struct Node {
-	int val;
-	Node *l, *r;
-	Node() : val(0), l(nullptr), r(nullptr) {}
-} *root;
+int bit[maxn];
 
-void update(Node *cur, Node *prev, int l, int r, int x, int v){
-	if(l == r){
-		cur->val = v;
-		return;
-	}
+void update(int i, int v){
+	for(; i < maxn; i+=i&-i)
+		bit[i] += v;
+}
 
+int get(int i) {
+	int ans = 0;
+	for(; i; i-=i&-i)
+		ans += bit[i];
+	return ans;
 }
 
 int main(){
@@ -37,20 +37,31 @@ int main(){
     cin.tie(nullptr);
 	int n, m;
 	cin >> n >> m;
-	vector<int> v(n), vals;
-	for(int i = 0; i < n; i++){
+	int v[n+1];
+	for(int i = 1; i <= n; i++)
 		cin >> v[i];
-		vals.pb(v[i]);
+
+	vector<ii> queries[n+1];
+	int a, b;
+	for(int i = 0; i < m; i++){
+		cin >> a >> b;
+		queries[a].pb({b, i});
 	}
 
-	sort(all(vals));
-	vals.erase(unique(all(vals)), vals.end());
+	map<int, int> last;
+	int ans[m];
+	for(int i = n; i; i--){
+		if(last.count(v[i]))
+			update(last[v[i]], -1);
+		last[v[i]] = i;
+		update(i, 1);
 
-	for(int i = 0; i < n; i++){
-		int id = upper_bound(all(vals), v[i])-vals.begin();
-		v[i] = id;
+		for(auto q: queries[i]){
+			ans[q.snd] = get(q.fst);
+		}
 	}
 
-	
+	for(int i = 0; i < m; i++)
+		cout << ans[i] << endl;
 	return 0;
 }

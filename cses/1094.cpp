@@ -17,7 +17,8 @@ int main(){
     cin.tie(nullptr);
 	int n;
 	cin >> n;
-	int last, x, ans = 0;
+	int last, x;
+	ll ans = 0;
 	cin >> last;
 	for(int i = 1; i < n; i++){
 		cin >> x;

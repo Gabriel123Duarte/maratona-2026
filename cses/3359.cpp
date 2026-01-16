@@ -15,6 +15,18 @@ using namespace std;
 typedef long long ll;
 typedef pair<int, int> ii;
 
+char g[5000][5000];
+string solve(int a, int b){
+	if(a == n && b == n)
+		return g[a][b];
+	if(a == n)
+		return g[a][b] + solve(a, b+1);
+	if(b == n)
+		return g[a][b] + solve(a+1, b);
+	if(g[a+1][b] < g[])
+
+}
+
 int main(){
 	ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -24,18 +36,6 @@ int main(){
 	for(int i = 1; i <= n; i++)
 		for(int j = 1; j <= n; j++)
 			cin >> g[i][j];
-
-	int dp[n+2][n+2];
-	int path[n+2][n+2];
-	dp[n][n] = g[n][n]-'A'+1;
-	for(int i = n-1; i > 0; i--){
-		dp[i][n] = (g[i][n]-'A'+1) + dp[i+1][n];
-		path[i][n] = 0;
-	}
-	for(int i = n-1; i > 0; i--){
-		dp[n][i] = (g[n][i]-'A'+1) + dp[n][i+1];
-		path[n][i] = 1;
-	}
 
 
 

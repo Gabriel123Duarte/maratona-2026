@@ -11,48 +11,41 @@ using namespace std;
 #define snd second
 typedef long long ll;
 typedef pair<int, int> ii;
+typedef pair<ll, int> li;
 
 int main(){
 	ios::sync_with_stdio(false);
     cin.tie(nullptr);
 	int n, k;
 	cin >> n >> k;
+	vector<ll> ans;
 	vector<int> v(n);
-	for(auto &x : v)
+	ll base = 0;
+	for(auto &x : v) {
 		cin >> x;
+		if(x < 0) base += x;
+		x = abs(x);
+	}
 	sort(all(v));
-	
-	ll totalNumbers = 0;
-	int num = 0;
-	for(int i = 0; i < n; i++){
-		if (i == 0) {
-			totalNumbers += 1;
-		} else {
-			ll sum = 1;
-			for(int j = n; j > n-i; j--)
-				sum *= (ll)j;
-			totalNumbers += sum;
-		}
-		if(totalNumbers >= k){
-			num = i;
-			break;
+	ans.pb(base);
+	priority_queue<li, vector<li>, greater<li>>pq;
+
+	pq.push({v[0], 0});
+
+	while(ans.size() < k && !pq.empty()) {
+		auto [sum, i] = pq.top(); pq.pop();
+
+		ans.pb(base+sum);
+
+		if(i+1 < n){
+			pq.push({sum+v[i+1], i+1});
+			pq.push({sum+v[i+1]-v[i], i+1});
 		}
 	}
 
-	cout << num << endl;
-
+	for(auto a : ans){
+		cout << a << " ";
+	}	
+	cout << endl;
 	return 0;
 }
-
-/*
-0 = 1
-1 = 4
-2 = 4*3/2 = 6
-3 = 4*3*2 = 4
-4 = 1
-
-
-  1 4 6 4 1 = 16 
-
-
-*/
