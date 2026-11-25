@@ -1,0 +1,92 @@
+{
+  "name": "quickjudge",
+  "displayName": "QuickJudge",
+  "description": "Local code runner and judge for competitive programming.",
+  "version": "0.6.0",
+  "publisher": "local-tools",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCommand:quickjudge.run",
+    "onCommand:quickjudge.cancel"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickjudge.run",
+        "title": "QuickJudge: Compile and Run",
+        "enablement": "resourceExtname =~ /^(\\.cpp|\\.py)$/"
+      },
+      {
+        "command": "quickjudge.cancel",
+        "title": "QuickJudge: Cancel Execution"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "quickjudge.run",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "editorTextFocus && resourceExtname =~ /^(\\.cpp|\\.py)$/"
+      },
+      {
+        "command": "quickjudge.cancel",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c"
+      }
+    ],
+    "configuration": {
+      "title": "QuickJudge",
+      "properties": {
+        "quickjudge.compiler": {
+          "type": "string",
+          "default": "clang++",
+          "description": "Compiler executable or absolute path (e.g. /opt/homebrew/bin/g++-15)."
+        },
+        "quickjudge.standard": {
+          "type": "string",
+          "default": "c++20",
+          "description": "C++ language standard."
+        },
+        "quickjudge.flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "-O2",
+            "-Wall",
+            "-Wextra"
+          ],
+          "description": "Extra compiler flags, one argument per item."
+        },
+        "quickjudge.timeoutSeconds": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Execution timeout in seconds (0 disables timeout)."
+        },
+        "quickjudge.pythonInterpreter": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python interpreter executable or absolute path."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "vsce package --allow-missing-repository",
+    "build": "node scripts/build.js",
+    "deploy": "npm run build && npm test && node scripts/deploy.js"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0"
+  }
+}
