@@ -1,6 +1,6 @@
 # QuickJudge
 
-Extensão para VS Code que compila, executa e julga programas localmente. Atualmente suporta C++20; a estrutura de adaptadores é o ponto de partida para outras linguagens.
+Extensão para VS Code que compila, executa e julga programas localmente. Atualmente suporta C++20 e Python 3; a estrutura de adaptadores é o ponto de partida para outras linguagens.
 
 ## Pré-requisitos
 
@@ -21,25 +21,36 @@ Abra a pasta raiz (a que contém `package.json`) no VS Code. No terminal:
 
 ```bash
 npm install
+npm run build
 npm test
 npm run package
 ```
 
-O projeto usa JavaScript diretamente, sem etapa de transpilação. O último comando gera `quickjudge-0.4.0.vsix`. O npm instala o empacotador oficial VSCE como dependência de desenvolvimento. Guarde o `package-lock.json` gerado no Git para reproduzir as instalações futuras com `npm ci`.
+O projeto usa JavaScript diretamente, sem etapa de transpilação. O último comando gera `quickjudge-0.6.0.vsix`. O npm instala o empacotador oficial VSCE como dependência de desenvolvimento. Guarde o `package-lock.json` gerado no Git para reproduzir as instalações futuras com `npm ci`.
+
+### Build, teste, pacote e instalação em um comando
+
+Após `npm install` (ou `npm ci` se houver lockfile), execute:
+
+```bash
+npm run deploy
+```
+
+O comando valida a sintaxe, roda os testes, empacota com VSCE e instala com `code --install-extension ... --force`. O nome e a versão vêm do manifesto. Qualquer falha interrompe o fluxo. No macOS, se `code` não estiver no PATH, abra a paleta (Cmd+Shift+P) e execute **Shell Command: Install 'code' command in PATH**. Reabra o terminal. Após instalar, use **Developer: Reload Window**.
 
 ## Instalar
 
 No VS Code, abra Extensions, clique em `...` e escolha **Install from VSIX...**. Selecione o pacote gerado. Alternativamente, com o comando `code` instalado no PATH:
 
 ```bash
-code --install-extension quickjudge-0.4.0.vsix --force
+code --install-extension quickjudge-0.6.0.vsix --force
 ```
 
 Desinstale ou desative o antigo C++ Quick Runner para evitar conflitos de atalhos. Recarregue a janela. As configurações antigas `cppQuickRunner.*` devem ser migradas para `quickjudge.*`.
 
 ## Usar
 
-Abra `examples/sum.cpp` ou outro arquivo C++ salvo:
+Abra `examples/sum.cpp` ou outro arquivo `.cpp` salvo:
 
 ```cpp
 /*input
@@ -55,6 +66,21 @@ int main() {
     std::cout << a + b << '\n';
 }
 ```
+
+Para Python, instale Python 3 e confira `python3 --version`. Abra `examples/sum.py` ou outro arquivo `.py`:
+
+```python
+"""input
+2 3
+"""
+"""output
+5
+"""
+a, b = map(int, input().split())
+print(a + b)
+```
+
+O terminal é limpo a cada execução. O comando de execução aceita somente `.cpp` e `.py`; o cancelamento permanece global.
 
 - macOS: Command + Option + B executa; Command + Option + C cancela.
 - Também disponíveis na paleta de comandos: QuickJudge: Compile and Run e QuickJudge: Cancel Execution.
@@ -78,6 +104,7 @@ No `settings.json`:
 
 ```json
 {
+  "quickjudge.pythonInterpreter": "python3",
   "quickjudge.compiler": "clang++",
   "quickjudge.standard": "c++20",
   "quickjudge.flags": ["-O2", "-Wall", "-Wextra"],
@@ -89,16 +116,104 @@ O timeout padrão é 0 (desativado). O limite de saída é 4 MiB por fluxo (stdo
 
 ## Desenvolvimento
 
-Pressione F5 na pasta raiz para abrir o Extension Development Host. Abra um arquivo C++ na nova janela e teste. Após editar, reinicie a sessão de depuração. Execute `npm test` antes de empacotar.
+Pressione F5 na pasta raiz para abrir o Extension Development Host. Abra um arquivo C++ ou Python na nova janela e teste. Após editar, reinicie a sessão de depuração. Execute `npm test` antes de empacotar.
 
 - `src/extension.js`: integração VS Code, terminal, execução e cancelamento.
 - `src/judge.js`: extração e julgamento.
-- `src/languages/`: registro e adaptador de compilação C++.
+- `src/languages/`: registro por extensão e adaptadores de C++ e Python.
 - `tests/`: testes unitários.
 - `.vscode/launch.json`: configuração de depuração.
 - `package.json`: manifesto, atalhos, configurações e scripts.
 
-Para adicionar outra linguagem, implemente um adaptador, registre seu language ID, amplie os atalhos e adapte o fluxo de execução e a sintaxe dos comentários quando necessário. Linguagens interpretadas ainda exigem mudanças no fluxo de compilação/execução.
+## Tutorial: adicionando uma linguagem
+
+Exemplo: JavaScript (`.js`), executado pelo Node.js. Este exemplo é um guia, não uma linguagem já habilitada nesta versão.
+
+### 1. Criar `src/languages/javascript.js`
+
+```js
+module.exports = {
+  name: 'JavaScript',
+  delimiter: '/*',
+  settings(cfg) {
+    return { interpreter: cfg.get('nodeInterpreter', 'node') };
+  },
+  execution({ interpreter, file }) {
+    return { command: interpreter, args: [file] };
+  }
+};
+```
+
+O adaptador define o nome, o delimitador, as configurações e o comando de execução. Use argumentos separados, sem montar comandos de shell. Para uma linguagem compilada, consulte `cpp.js`: forneça `compiler`, `standard`, `flags` (array) em `settings`, implemente `compileArgs({ file, binary, ...settings })` e faça `execution` apontar para o binário gerado. O motor atual oferece uma etapa de compilação e uma de execução; linguagens com múltiplos artefatos ou etapas podem exigir mudanças no motor.
+
+### 2. Registrar em `src/languages/index.js`
+
+```js
+module.exports = {
+  '.cpp': require('./cpp'),
+  '.py': require('./python'),
+  '.js': require('./javascript')
+};
+```
+
+### 3. Atualizar `package.json`
+
+Em `contributes.commands`, altere o `enablement` de `quickjudge.run`; em `contributes.keybindings`, altere o `when` do mesmo comando. Inclua `.js` nas duas expressões. Exemplo JSON (trechos dos respectivos objetos):
+
+```json
+{"enablement": "resourceExtname =~ /^(\\.cpp|\\.py|\\.js)$/"}
+```
+
+```json
+{"when": "editorTextFocus && resourceExtname =~ /^(\\.cpp|\\.py|\\.js)$/"}
+```
+
+Em `contributes.configuration.properties`, acrescente:
+
+```json
+"quickjudge.nodeInterpreter": {
+  "type": "string",
+  "default": "node",
+  "description": "Node.js executable or absolute path."
+}
+```
+
+Não restrinja o cancelamento: ele deve funcionar mesmo fora do editor.
+
+### 4. Definir input/output
+
+O `src/judge.js` já aceita `/* ... */` e aspas triplas duplas. JavaScript reutiliza `/*input` e `/*output`, sem alterações. Para outros delimitadores, amplie `extract` em `src/judge.js` e teste blocos vazios, ausentes e preenchidos. O julgamento AC/PE/WA é compartilhado.
+
+### 5. Adicionar exemplo e testes
+
+Crie `examples/sum.js`:
+
+```js
+/*input
+2 3
+*/
+/*output
+5
+*/
+const fs = require('node:fs');
+const [a, b] = fs.readFileSync(0, 'utf8').trim().split(/\s+/).map(Number);
+console.log(a + b);
+```
+
+Em `tests/judge.test.js`, atualize a lista esperada de extensões para `['.cpp', '.js', '.py']` e acrescente:
+
+```js
+test('JavaScript adapter', () => {
+  const js = require('../src/languages/javascript');
+  assert.deepEqual(js.execution({ interpreter: 'node', file: 'a b.js' }),
+    { command: 'node', args: ['a b.js'] });
+});
+```
+
+### 6. Validar e instalar
+
+Atualize a lista de linguagens e exemplos neste README e a versão no `package.json` (por exemplo, `npm version minor --no-git-tag-version`). Pressione F5 e teste AC, PE, WA, cancelamento e restrição de atalhos na janela de desenvolvimento. Depois execute `npm run deploy`.
+
 
 ## Git
 
