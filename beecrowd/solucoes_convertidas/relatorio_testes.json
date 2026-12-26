@@ -1,0 +1,119 @@
+{
+  "validacao": "Cada versão foi comparada com a saída do C++ original e, onde disponíveis, as saídas esperadas. Todos os casos passaram.",
+  "ambientes": {
+    "Linux": {
+      "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+      "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+      "python3": "Python 3.12.16",
+      "node": "v24.24.0"
+    },
+    "macOS": {
+      "Java": "JDK 17, compilação --release 8",
+      "observacao": "GCC 13 local falhou por incompatibilidade de headers do SDK; C e C++ testados com GCC 14 no Linux. Python 2 não instalado; arquivo compatível testado com Python 3."
+    }
+  },
+  "total_casos": 38,
+  "resultados": [
+    {
+      "problema": 3161,
+      "casos": 2,
+      "C": 2,
+      "C++": 2,
+      "Java": 2,
+      "Python 3": 2,
+      "Python (executado com Python 3)": 2,
+      "JavaScript": 2
+    },
+    {
+      "problema": 3162,
+      "casos": 3,
+      "C": 3,
+      "C++": 3,
+      "Java": 3,
+      "Python 3": 3,
+      "Python (executado com Python 3)": 3,
+      "JavaScript": 3
+    },
+    {
+      "problema": 3214,
+      "casos": 4,
+      "C": 4,
+      "C++": 4,
+      "Java": 4,
+      "Python 3": 4,
+      "Python (executado com Python 3)": 4,
+      "JavaScript": 4
+    },
+    {
+      "problema": 3249,
+      "casos": 2,
+      "C": 2,
+      "C++": 2,
+      "Java": 2,
+      "Python 3": 2,
+      "Python (executado com Python 3)": 2,
+      "JavaScript": 2
+    },
+    {
+      "problema": 3258,
+      "casos": 10,
+      "C": 10,
+      "C++": 10,
+      "Java": 10,
+      "Python 3": 10,
+      "Python (executado com Python 3)": 10,
+      "JavaScript": 10
+    },
+    {
+      "problema": 3301,
+      "casos": 5,
+      "C": 5,
+      "C++": 5,
+      "Java": 5,
+      "Python 3": 5,
+      "Python (executado com Python 3)": 5,
+      "JavaScript": 5
+    },
+    {
+      "problema": 3302,
+      "casos": 3,
+      "C": 3,
+      "C++": 3,
+      "Java": 3,
+      "Python 3": 3,
+      "Python (executado com Python 3)": 3,
+      "JavaScript": 3
+    },
+    {
+      "problema": 3303,
+      "casos": 3,
+      "C": 3,
+      "C++": 3,
+      "Java": 3,
+      "Python 3": 3,
+      "Python (executado com Python 3)": 3,
+      "JavaScript": 3
+    },
+    {
+      "problema": 3506,
+      "casos": 2,
+      "C": 2,
+      "C++": 2,
+      "Java": 2,
+      "Python 3": 2,
+      "Python (executado com Python 3)": 2,
+      "JavaScript": 2
+    },
+    {
+      "problema": 3507,
+      "casos": 4,
+      "C": 4,
+      "C++": 4,
+      "Java": 4,
+      "Python 3": 4,
+      "Python (executado com Python 3)": 4,
+      "JavaScript": 4
+    }
+  ],
+  "falhas": []
+}
