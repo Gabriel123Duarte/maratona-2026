@@ -2,7 +2,7 @@
   "name": "quickjudge",
   "displayName": "QuickJudge",
   "description": "Local code runner and judge for competitive programming.",
-  "version": "0.6.0",
+  "version": "0.7.2",
   "publisher": "local-tools",
   "engines": {
     "vscode": "^1.85.0"
@@ -21,7 +21,7 @@
       {
         "command": "quickjudge.run",
         "title": "QuickJudge: Compile and Run",
-        "enablement": "resourceExtname =~ /^(\\.cpp|\\.py)$/"
+        "enablement": "resourceExtname =~ /^(\\.c|\\.cpp|\\.java|\\.js|\\.py|\\.ts)$/"
       },
       {
         "command": "quickjudge.cancel",
@@ -33,7 +33,7 @@
         "command": "quickjudge.run",
         "key": "ctrl+alt+b",
         "mac": "cmd+alt+b",
-        "when": "editorTextFocus && resourceExtname =~ /^(\\.cpp|\\.py)$/"
+        "when": "editorTextFocus && resourceExtname =~ /^(\\.c|\\.cpp|\\.java|\\.js|\\.py|\\.ts)$/"
       },
       {
         "command": "quickjudge.cancel",
@@ -76,6 +76,72 @@
           "type": "string",
           "default": "python3",
           "description": "Python interpreter executable or absolute path."
+        },
+        "quickjudge.cCompiler": {
+          "type": "string",
+          "default": "clang",
+          "description": "C compiler executable or absolute path."
+        },
+        "quickjudge.cStandard": {
+          "type": "string",
+          "default": "c17",
+          "description": "C language standard."
+        },
+        "quickjudge.cFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "-O2",
+            "-Wall",
+            "-Wextra"
+          ],
+          "description": "Extra C compiler flags (one argument per item)."
+        },
+        "quickjudge.javaCompiler": {
+          "type": "string",
+          "default": "javac",
+          "description": "Java compiler executable or absolute path."
+        },
+        "quickjudge.javaRuntime": {
+          "type": "string",
+          "default": "java",
+          "description": "Java runtime executable or absolute path."
+        },
+        "quickjudge.javaCompilerFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "-encoding",
+            "UTF-8"
+          ],
+          "description": "Extra javac flags (one argument per item)."
+        },
+        "quickjudge.javaRuntimeFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra JVM flags (one argument per item)."
+        },
+        "quickjudge.javaMainClass": {
+          "type": "string",
+          "default": "",
+          "description": "Optional fully-qualified main class. Defaults to filename or non-public Main."
+        },
+        "quickjudge.nodeInterpreter": {
+          "type": "string",
+          "default": "node",
+          "description": "Node.js executable or absolute path for JavaScript."
+        },
+        "quickjudge.typescriptInterpreter": {
+          "type": "string",
+          "default": "tsx",
+          "description": "TypeScript runner executable or absolute path (tsx by default; modern Node can run erasable types)."
         }
       }
     }

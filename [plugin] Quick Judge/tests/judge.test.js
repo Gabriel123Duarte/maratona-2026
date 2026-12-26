@@ -22,6 +22,6 @@ test('Python blocks and empty output', () => {
 });
 test('Python adapter and extension registry', () => {
   const languages = require('../src/languages');
-  assert.deepEqual(Object.keys(languages).sort(), ['.cpp','.py']);
+  assert.deepEqual(Object.keys(languages).sort(), ['.c','.cpp','.java','.js','.py','.ts']);
   assert.deepEqual(languages['.py'].execution({interpreter:'python3',file:'a b.py'}),{command:'python3',args:['-u','a b.py']});
 });

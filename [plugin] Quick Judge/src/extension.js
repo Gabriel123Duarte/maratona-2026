@@ -6,6 +6,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const { extract, judge } = require('./judge');
+const { childEnvironment } = require('./environment');
 const languages = require('./languages');
 const { StringDecoder } = require('string_decoder');
 
@@ -43,26 +44,28 @@ function activate(context) {
     return new Promise(resolve => {
       if (job.cancelled) return resolve(null);
       let proc;
+      let fd;
+      const { inputFile, capture, ...spawnOptions } = options;
       try {
-        proc = spawn(command, args, { ...options, detached: true, stdio: ['pipe', 'pipe', 'pipe'] });
+        if (inputFile !== undefined) fd = fs.openSync(inputFile, 'r');
+        proc = spawn(command, args, { ...spawnOptions, env: childEnvironment(), detached: true, stdio: [fd ?? 'ignore', 'pipe', 'pipe'] });
       } catch (err) {
         write(`Erro ao iniciar: ${err.message}\n`);
         return resolve(-1);
+      } finally {
+        if (fd !== undefined) fs.closeSync(fd);
       }
       job.proc = proc;
       const decoder = new StringDecoder('utf8');
-      const consume = value => { if (job.cancelled) return; { job.bytes += Buffer.byteLength(value); if (job.bytes > 4 * 1024 * 1024) { stop('OLE'); return; } if (options.capture) job.output += value; } write(value); };
+      const consume = value => { if (job.cancelled) return; { job.bytes += Buffer.byteLength(value); if (job.bytes > 4 * 1024 * 1024) { stop('OLE'); return; } if (capture) job.output += value; } write(value); };
       proc.stdout.on('data', chunk => consume(decoder.write(chunk)));
-      proc.stdin.on('error', () => {});
       proc.stderr.on('data', chunk => { if (job.cancelled) return; job.stderrBytes = (job.stderrBytes || 0) + chunk.length; if (job.stderrBytes > 4 * 1024 * 1024) { stop('OLE'); return; } write(chunk.toString()); });
-      proc.on('error', err => { if (!job.cancelled) write(`Erro: ${err.message}\n`); });
+      proc.on('error', err => { if (!job.cancelled) write(`Erro: ${err.message}${err.code === 'ENOENT' ? ' — verifique se ' + command + ' está instalado e no PATH (ou configure o caminho absoluto nas configurações do QuickJudge).' : ''}\n`); });
       proc.on('close', code => {
         consume(decoder.end());
         if (job.proc === proc) job.proc = null;
         resolve(code === null ? -1 : code);
       });
-      if (options.input !== undefined) proc.stdin.end(options.input);
-      else proc.stdin.end();
     });
   }
   const run = vscode.commands.registerCommand('quickjudge.run', async () => {
@@ -78,6 +81,7 @@ function activate(context) {
     const settings = adapter.settings(cfg);
     const { compiler, standard, flags } = settings;
     const timeout = cfg.get('timeoutSeconds', 0);
+    if (settings.runtimeFlags !== undefined && (!Array.isArray(settings.runtimeFlags) || !settings.runtimeFlags.every(f => typeof f === 'string'))) return vscode.window.showErrorMessage('Flags de execução inválidas.');
     if (adapter.compileArgs && (!Array.isArray(flags) || !flags.every(f => typeof f === 'string'))) return vscode.window.showErrorMessage('Flags inválidas.');
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'quickjudge-'));
     const binary = path.join(dir, 'program');
@@ -88,12 +92,14 @@ function activate(context) {
     terminal.show(true);
     write('\x1b[2J\x1b[3J\x1b[H');
     try {
-    if (adapter.compileArgs) {
-    write(`\n[QuickJudge] Compilando ${path.basename(doc.fileName)} (${standard})...\n`);
-      const compileCode = await start(job, compiler, adapter.compileArgs({ ...settings, file: doc.fileName, binary }), { cwd: path.dirname(doc.fileName) });
-      if (job.cancelled) return;
-      if (compileCode !== 0) { verdict("CE", "Compilation Error"); return; }
-    } else { write(`[QuickJudge] Executando ${path.basename(doc.fileName)} (${adapter.name || path.extname(doc.fileName)})...\n`); }
+      const inputFile = path.join(dir, 'stdin.txt');
+      fs.writeFileSync(inputFile, input, 'utf8');
+      if (adapter.compileArgs) {
+        write(`\n[QuickJudge] Compilando ${path.basename(doc.fileName)} (${standard || adapter.name})...\n`);
+        const compileCode = await start(job, compiler, adapter.compileArgs({ ...settings, file: doc.fileName, binary, dir }), { cwd: path.dirname(doc.fileName) });
+        if (job.cancelled) return;
+        if (compileCode !== 0) { verdict("CE", "Compilation Error"); return; }
+      } else { write(`[QuickJudge] Executando ${path.basename(doc.fileName)} (${adapter.name || path.extname(doc.fileName)})...\n`); }
       job.bytes = 0; job.stderrBytes = 0;
       write('[QuickJudge] Saída:\n');
       const started = Date.now();
@@ -102,8 +108,8 @@ function activate(context) {
         if (active === job) { write(`[QuickJudge] Tempo limite de ${timeout}s excedido.\n`); stop("TLE"); }
       }, timeout * 1000);
       try {
-        const execution = adapter.execution({ ...settings, file: doc.fileName, binary });
-        const code = await start(job, execution.command, execution.args, { cwd: path.dirname(doc.fileName), input, capture: true });
+        const execution = adapter.execution({ ...settings, file: doc.fileName, binary, dir });
+        const code = await start(job, execution.command, execution.args, { cwd: path.dirname(doc.fileName), inputFile, capture: true });
         if (!job.cancelled) {
           if (code !== 0) verdict("RE", "Runtime Error");
           else if (expected !== null) {
@@ -114,6 +120,11 @@ function activate(context) {
           write(`\n[QuickJudge] Código de saída: ${code} | Tempo: ${((Date.now() - started) / 1000).toFixed(3)}s\n`);
         }
       } finally { clearTimeout(timer); }
+    } catch (err) {
+      if (!job.cancelled) {
+        write(`[QuickJudge] Erro: ${err.message}\n`);
+        verdict('RE', 'Runtime Error');
+      }
     } finally {
       if (active === job) active = null;
       try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) {}

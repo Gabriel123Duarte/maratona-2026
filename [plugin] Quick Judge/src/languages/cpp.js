@@ -1,7 +1,6 @@
 'use strict';
 module.exports = {
-
-  name: "CPP",
+  name: 'C++',
   delimiter: '/*',
   execution({ binary }) { return { command: binary, args: [] }; },
   settings(cfg) {
