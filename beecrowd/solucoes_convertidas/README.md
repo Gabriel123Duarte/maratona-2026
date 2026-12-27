@@ -1,6 +1,6 @@
 # Soluções convertidas — beecrowd
 
-30 problemas em 3 lotes. Lotes 1 e 2 submetidos manualmente por Gabriel (ACs individuais não verificados). Lote 3 preparado e testado localmente. A partir do lote 2: C, C++, Java, Python 3, JavaScript e TypeScript.
+40 problemas em 4 lotes. Lotes 1, 2 e 3 submetidos manualmente por Gabriel (ACs individuais não verificados). Lote 4 preparado e testado localmente. A partir do lote 2: C, C++, Java, Python 3, JavaScript e TypeScript.
 
 ## Lote 1 — Iniciante
 
@@ -36,3 +36,10 @@ Problemas: 3398, 3399, 3405, 3407, 3422, 3456, 3465, 3469, 3471, 3476.
 65 casos por linguagem, incluindo 100000 inteiros no 3469 e valores acima de 2^53 nos problemas com long long. C usa vetor de tamanho n no 3469 como no lote 2, pois o limite do enunciado não foi confirmado. Java usa entrada com buffer somente no 3469; JavaScript e TypeScript usam BigInt onde o C++ usa long long e valores podem ultrapassar o limite de inteiros exatos de Number. Formatação de ponto flutuante verificada inclusive nos empates de arredondamento.
 
 Todas as variantes passaram localmente. C++ original preservado byte a byte. Nenhuma submissão automática. TypeScript compilado strict, CommonJS, ES2020. Os casos pequenos ficam em testes/; o stress do 3469 é descrito no relatório.
+
+
+## Lote 4
+
+Problemas: 3375, 3453, 3455, 3467, 3475, 3477, 3487, 3510, 3514, 3532.
+
+96 casos por linguagem; todas as variantes passaram na comparação local com o C++ original. 3375 e 3514 preservam a recorrência usando três posições de memória; 3453 percorre os quadrados diretamente em ordem inversa. C usa buffers dinâmicos apenas para strings sem limite confirmado; Java usa Scanner. TypeScript strict CommonJS ES2020; BigInt nos cálculos long long e arredondamento de empate para o par em 3477. Testes incluem 100000 caracteres no 3510, 100000 iterações nas DPs e valores acima de 2^53 no 3455. Nenhuma submissão automática.

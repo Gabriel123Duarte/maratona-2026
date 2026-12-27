@@ -1,7 +1,7 @@
 {
   "descricao": "Histórico consolidado; cada lote mantém o ambiente e os resultados originais.",
-  "total_problemas": 30,
-  "total_casos_por_linguagem": 165,
+  "total_problemas": 40,
+  "total_casos_por_linguagem": 261,
   "lotes": [
     {
       "validacao": "Cada versão foi comparada com a saída do C++ original e, onde disponíveis, as saídas esperadas. Todos os casos passaram.",
@@ -412,7 +412,144 @@
         "TypeScript": "6.0.3 strict CommonJS ES2020"
       },
       "submissoes_automaticas": false,
-      "observacao": "Comparação byte a byte com C++ original. Não equivale a AC do juiz. Enunciados completos/limites não estavam acessíveis."
+      "observacao": "Comparação byte a byte com C++ original. Não equivale a AC do juiz. Enunciados completos/limites não estavam acessíveis.",
+      "submetido_manualmente": "Informado por Gabriel; ACs individuais não verificados"
+    },
+    {
+      "lote": 4,
+      "problemas": {
+        "3375": {
+          "sha256_original": "4a48256618b0516b3dce68e4e918e31ebfbdf522307d90f8ed2f5a05ab6faec1",
+          "casos": 9,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3453": {
+          "sha256_original": "a57bc6c7098a3f56d1cd78f5730965bd7a287edf1724dc8ff92174aa83a960bb",
+          "casos": 8,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3455": {
+          "sha256_original": "be2c7e94b147c06520c5dcee2afedf4aea42c21de360494323802823db3002c6",
+          "casos": 8,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3467": {
+          "sha256_original": "d684f2637739ff86d86bb6686af9be40554fafa5d11ca838b02f0d66cf4f2b4a",
+          "casos": 7,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3475": {
+          "sha256_original": "9e17ea26f9c536a698b7e6b20192a462d34147b9e22a35318f62f19751d6687a",
+          "casos": 20,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3477": {
+          "sha256_original": "94cf312cbba40bfe812ae7961b8deec2e3d1bf76d11cb9856e5f3b5f5dd36ca4",
+          "casos": 12,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3487": {
+          "sha256_original": "82bcb8a486955e106eeb62d85e40247f4d3bb79822739c828ffbf49d486a9a66",
+          "casos": 9,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3510": {
+          "sha256_original": "9d1fa35447e9effea97677dea9971d87cf75d27aa647dab4589d7cbf49f7821f",
+          "casos": 9,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3514": {
+          "sha256_original": "afef9ebe38e991c50ebf429fd1883a3cd917ce3532497f82890b0a2433b19b8f",
+          "casos": 8,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3532": {
+          "sha256_original": "022f5a33ce7f1cbc92b2e6e32484e62a0d1e10af2e1499ffb7a1ac9e4a09e01c",
+          "casos": 6,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        }
+      },
+      "total_casos_por_linguagem": 96,
+      "compiladores": {
+        "C": "Apple Clang C99",
+        "C++": "Apple Clang GNU++20 (shim temporário de headers)",
+        "Java": "JDK17 --release 8",
+        "Python 3": "Python 3 do macOS",
+        "JavaScript": "Node.js",
+        "TypeScript": "strict CommonJS ES2020"
+      },
+      "submissoes_automaticas": false,
+      "observacao": "Comparação byte a byte com o C++ original. Testes incluem 100000 caracteres em 3510, 100000 iterações em 3375/3514 e long long em 3455. Limites oficiais e ACs não verificados. C possui buffers dinâmicos somente para strings sem limite confirmado; DP com três posições e 3453 em ordem decrescente direta."
     }
   ]
 }
