@@ -1,119 +1,418 @@
 {
-  "validacao": "Cada versão foi comparada com a saída do C++ original e, onde disponíveis, as saídas esperadas. Todos os casos passaram.",
-  "ambientes": {
-    "Linux": {
-      "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
-      "g++": "g++ (Debian 14.2.0-19) 14.2.0",
-      "python3": "Python 3.12.16",
-      "node": "v24.24.0"
+  "descricao": "Histórico consolidado; cada lote mantém o ambiente e os resultados originais.",
+  "total_problemas": 30,
+  "total_casos_por_linguagem": 165,
+  "lotes": [
+    {
+      "validacao": "Cada versão foi comparada com a saída do C++ original e, onde disponíveis, as saídas esperadas. Todos os casos passaram.",
+      "ambientes": {
+        "Linux": {
+          "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+          "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+          "python3": "Python 3.12.16",
+          "node": "v24.24.0"
+        },
+        "macOS": {
+          "Java": "JDK 17, compilação --release 8",
+          "observacao": "GCC 13 local falhou por incompatibilidade de headers do SDK; C e C++ testados com GCC 14 no Linux. Python 2 não instalado; arquivo compatível testado com Python 3."
+        }
+      },
+      "total_casos": 38,
+      "resultados": [
+        {
+          "problema": 3161,
+          "casos": 2,
+          "C": 2,
+          "C++": 2,
+          "Java": 2,
+          "Python 3": 2,
+          "Python (executado com Python 3)": 2,
+          "JavaScript": 2
+        },
+        {
+          "problema": 3162,
+          "casos": 3,
+          "C": 3,
+          "C++": 3,
+          "Java": 3,
+          "Python 3": 3,
+          "Python (executado com Python 3)": 3,
+          "JavaScript": 3
+        },
+        {
+          "problema": 3214,
+          "casos": 4,
+          "C": 4,
+          "C++": 4,
+          "Java": 4,
+          "Python 3": 4,
+          "Python (executado com Python 3)": 4,
+          "JavaScript": 4
+        },
+        {
+          "problema": 3249,
+          "casos": 2,
+          "C": 2,
+          "C++": 2,
+          "Java": 2,
+          "Python 3": 2,
+          "Python (executado com Python 3)": 2,
+          "JavaScript": 2
+        },
+        {
+          "problema": 3258,
+          "casos": 10,
+          "C": 10,
+          "C++": 10,
+          "Java": 10,
+          "Python 3": 10,
+          "Python (executado com Python 3)": 10,
+          "JavaScript": 10
+        },
+        {
+          "problema": 3301,
+          "casos": 5,
+          "C": 5,
+          "C++": 5,
+          "Java": 5,
+          "Python 3": 5,
+          "Python (executado com Python 3)": 5,
+          "JavaScript": 5
+        },
+        {
+          "problema": 3302,
+          "casos": 3,
+          "C": 3,
+          "C++": 3,
+          "Java": 3,
+          "Python 3": 3,
+          "Python (executado com Python 3)": 3,
+          "JavaScript": 3
+        },
+        {
+          "problema": 3303,
+          "casos": 3,
+          "C": 3,
+          "C++": 3,
+          "Java": 3,
+          "Python 3": 3,
+          "Python (executado com Python 3)": 3,
+          "JavaScript": 3
+        },
+        {
+          "problema": 3506,
+          "casos": 2,
+          "C": 2,
+          "C++": 2,
+          "Java": 2,
+          "Python 3": 2,
+          "Python (executado com Python 3)": 2,
+          "JavaScript": 2
+        },
+        {
+          "problema": 3507,
+          "casos": 4,
+          "C": 4,
+          "C++": 4,
+          "Java": 4,
+          "Python 3": 4,
+          "Python (executado com Python 3)": 4,
+          "JavaScript": 4
+        }
+      ],
+      "falhas": [],
+      "lote": 1,
+      "submetido_manualmente": "Informado por Gabriel; ACs individuais não verificados"
     },
-    "macOS": {
-      "Java": "JDK 17, compilação --release 8",
-      "observacao": "GCC 13 local falhou por incompatibilidade de headers do SDK; C e C++ testados com GCC 14 no Linux. Python 2 não instalado; arquivo compatível testado com Python 3."
+    {
+      "lote": 2,
+      "problemas": {
+        "3416": {
+          "sha256_original": "0d873c6fc6e5607360503e41143dd487ec2fc7167a502800b8963254ca47c8f4",
+          "casos": 6,
+          "resultados": {
+            "C++": 6,
+            "C": 6,
+            "Java": 6,
+            "Python3": 6,
+            "JavaScript": 6,
+            "TypeScript": 6
+          },
+          "categoria": "Outras"
+        },
+        "3454": {
+          "sha256_original": "dc4f6169025fbc5d44de5b8dc43c6bf1d5ab94c495569853222263d12d89e043",
+          "casos": 5,
+          "resultados": {
+            "C++": 5,
+            "C": 5,
+            "Java": 5,
+            "Python3": 5,
+            "JavaScript": 5,
+            "TypeScript": 5
+          },
+          "categoria": "Outras"
+        },
+        "3468": {
+          "sha256_original": "c6737f98f2584d625abc9fa9262b6c988e3e52b5469a90c2f9e150c36ce303ca",
+          "casos": 5,
+          "resultados": {
+            "C++": 5,
+            "C": 5,
+            "Java": 5,
+            "Python3": 5,
+            "JavaScript": 5,
+            "TypeScript": 5
+          },
+          "categoria": "Outras"
+        },
+        "3488": {
+          "sha256_original": "6386aeb9aa106e955c0fa04240bcd058289e4f35c683bea74a0b757fc92f9594",
+          "casos": 8,
+          "resultados": {
+            "C++": 8,
+            "C": 8,
+            "Java": 8,
+            "Python3": 8,
+            "JavaScript": 8,
+            "TypeScript": 8
+          },
+          "categoria": "Outras"
+        },
+        "3520": {
+          "sha256_original": "991905cea253d74fcc95612a1791a32c6a67b4387e44783ad42602e9d255628c",
+          "casos": 5,
+          "resultados": {
+            "C++": 5,
+            "C": 5,
+            "Java": 5,
+            "Python3": 5,
+            "JavaScript": 5,
+            "TypeScript": 5
+          },
+          "categoria": "Iniciante"
+        },
+        "3526": {
+          "sha256_original": "7eb91d142ba0aa7105a887b8a9578b4f229085db7067ee000515e368cc37d27a",
+          "casos": 5,
+          "resultados": {
+            "C++": 5,
+            "C": 5,
+            "Java": 5,
+            "Python3": 5,
+            "JavaScript": 5,
+            "TypeScript": 5
+          },
+          "categoria": "Iniciante"
+        },
+        "3527": {
+          "sha256_original": "5e2834420fce73f7520a25519b58ab952749bf8936e739e6a640ed6f93b554df",
+          "casos": 9,
+          "resultados": {
+            "C++": 9,
+            "C": 9,
+            "Java": 9,
+            "Python3": 9,
+            "JavaScript": 9,
+            "TypeScript": 9
+          },
+          "categoria": "Iniciante"
+        },
+        "3534": {
+          "sha256_original": "f3d45a663731dc8240695fb4768aae576fcfe3081ed91a466fe74954220a6209",
+          "casos": 5,
+          "resultados": {
+            "C++": 5,
+            "C": 5,
+            "Java": 5,
+            "Python3": 5,
+            "JavaScript": 5,
+            "TypeScript": 5
+          },
+          "categoria": "Iniciante"
+        },
+        "3535": {
+          "sha256_original": "20808574ba94cc7f67a28dba791cbe1d74c0157722ca87b591309eba4182831a",
+          "casos": 9,
+          "resultados": {
+            "C++": 9,
+            "C": 9,
+            "Java": 9,
+            "Python3": 9,
+            "JavaScript": 9,
+            "TypeScript": 9
+          },
+          "categoria": "Iniciante",
+          "teste_estresse": "100000 valores, 1000 consultas (entrada reproduzida no relatório)"
+        },
+        "3536": {
+          "sha256_original": "229ec222a0c13a9d61a002312bfa87f910e1c7f7e1915034e8351988c1dac68f",
+          "casos": 5,
+          "resultados": {
+            "C++": 5,
+            "C": 5,
+            "Java": 5,
+            "Python3": 5,
+            "JavaScript": 5,
+            "TypeScript": 5
+          },
+          "categoria": "Iniciante"
+        }
+      },
+      "compiladores": {
+        "C": "Apple Clang C99",
+        "C++": "Apple Clang++ GNU++20, header de compatibilidade stdc++.h somente nos testes",
+        "Java": "JDK 17, --release 8",
+        "Python3": "Python 3.9.6",
+        "JavaScript": "v20.13.1",
+        "TypeScript": "6.0.3 (strict, CommonJS, ES2018)"
+      },
+      "submissoes_automaticas": false,
+      "total_casos_por_linguagem": 62,
+      "estresse_3535": {
+        "n": 100000,
+        "m": 1000,
+        "valores": "todos 1",
+        "consultas": "i, 100000-i+1, i=1..1000"
+      },
+      "submetido_manualmente": "Informado por Gabriel; ACs individuais não verificados"
+    },
+    {
+      "lote": 3,
+      "problemas": {
+        "3398": {
+          "sha256_original": "928c610abc5dc14d039509349f712b494b6de10f4127102b6fa56e5359263b98",
+          "casos": 7,
+          "resultados": {
+            "C++": 7,
+            "C": 7,
+            "Java": 7,
+            "Python3": 7,
+            "JavaScript": 7,
+            "TypeScript": 7
+          }
+        },
+        "3399": {
+          "sha256_original": "43ec42c9bf07a7fb584386283122727fbf0c967ba3a5a91977df655de44c8edc",
+          "casos": 6,
+          "resultados": {
+            "C++": 6,
+            "C": 6,
+            "Java": 6,
+            "Python3": 6,
+            "JavaScript": 6,
+            "TypeScript": 6
+          }
+        },
+        "3405": {
+          "sha256_original": "2fe35a56397a0326c2997317e2964ff8adfdb6abe2bae817c27d70ad7c1076de",
+          "casos": 7,
+          "resultados": {
+            "C++": 7,
+            "C": 7,
+            "Java": 7,
+            "Python3": 7,
+            "JavaScript": 7,
+            "TypeScript": 7
+          }
+        },
+        "3407": {
+          "sha256_original": "9589465ca46ffe47131c64975cfa23843d2fc621faaa6abbac6b4754436a7f5f",
+          "casos": 5,
+          "resultados": {
+            "C++": 5,
+            "C": 5,
+            "Java": 5,
+            "Python3": 5,
+            "JavaScript": 5,
+            "TypeScript": 5
+          }
+        },
+        "3422": {
+          "sha256_original": "aaebf084ba1dbb69f505c44b06108e850f6cbfafbf1b52471752060394769e53",
+          "casos": 5,
+          "resultados": {
+            "C++": 5,
+            "C": 5,
+            "Java": 5,
+            "Python3": 5,
+            "JavaScript": 5,
+            "TypeScript": 5
+          }
+        },
+        "3456": {
+          "sha256_original": "66cb5298b296dbaafce74021bea7d01e191e9bd8dbd7f24a9374c822525baacd",
+          "casos": 7,
+          "resultados": {
+            "C++": 7,
+            "C": 7,
+            "Java": 7,
+            "Python3": 7,
+            "JavaScript": 7,
+            "TypeScript": 7
+          }
+        },
+        "3465": {
+          "sha256_original": "0c61be79eeaffb85d51311dcf6195d9f914647dd5f36f9259a1f88be3b53e4e6",
+          "casos": 7,
+          "resultados": {
+            "C++": 7,
+            "C": 7,
+            "Java": 7,
+            "Python3": 7,
+            "JavaScript": 7,
+            "TypeScript": 7
+          }
+        },
+        "3469": {
+          "sha256_original": "e7d45c8780eed427908431cd3c3837aba374a0a8559e363de285cd479855a5e4",
+          "casos": 8,
+          "resultados": {
+            "C++": 8,
+            "C": 8,
+            "Java": 8,
+            "Python3": 8,
+            "JavaScript": 8,
+            "TypeScript": 8
+          },
+          "teste_estresse": "100000 inteiros aleatórios (seed 3469, intervalo 0..1000000); ordenação e mediana"
+        },
+        "3471": {
+          "sha256_original": "426ec40ca69a26f185c73cd539b3e5114ba68c578b4296e3dc7c130c7b70a062",
+          "casos": 6,
+          "resultados": {
+            "C++": 6,
+            "C": 6,
+            "Java": 6,
+            "Python3": 6,
+            "JavaScript": 6,
+            "TypeScript": 6
+          }
+        },
+        "3476": {
+          "sha256_original": "873bb5c600e6986c684f082fec9a832863f2910c92ab3a633d9913b0bb2413bf",
+          "casos": 7,
+          "resultados": {
+            "C++": 7,
+            "C": 7,
+            "Java": 7,
+            "Python3": 7,
+            "JavaScript": 7,
+            "TypeScript": 7
+          }
+        }
+      },
+      "total_casos_por_linguagem": 65,
+      "compiladores": {
+        "C": "Apple Clang C99",
+        "C++": "Apple Clang GNU++20, shim de cabeçalho somente no teste",
+        "Java": "JDK 17 --release 8",
+        "Python3": "Python 3.9.6",
+        "JavaScript": "Node 20.13.1",
+        "TypeScript": "6.0.3 strict CommonJS ES2020"
+      },
+      "submissoes_automaticas": false,
+      "observacao": "Comparação byte a byte com C++ original. Não equivale a AC do juiz. Enunciados completos/limites não estavam acessíveis."
     }
-  },
-  "total_casos": 38,
-  "resultados": [
-    {
-      "problema": 3161,
-      "casos": 2,
-      "C": 2,
-      "C++": 2,
-      "Java": 2,
-      "Python 3": 2,
-      "Python (executado com Python 3)": 2,
-      "JavaScript": 2
-    },
-    {
-      "problema": 3162,
-      "casos": 3,
-      "C": 3,
-      "C++": 3,
-      "Java": 3,
-      "Python 3": 3,
-      "Python (executado com Python 3)": 3,
-      "JavaScript": 3
-    },
-    {
-      "problema": 3214,
-      "casos": 4,
-      "C": 4,
-      "C++": 4,
-      "Java": 4,
-      "Python 3": 4,
-      "Python (executado com Python 3)": 4,
-      "JavaScript": 4
-    },
-    {
-      "problema": 3249,
-      "casos": 2,
-      "C": 2,
-      "C++": 2,
-      "Java": 2,
-      "Python 3": 2,
-      "Python (executado com Python 3)": 2,
-      "JavaScript": 2
-    },
-    {
-      "problema": 3258,
-      "casos": 10,
-      "C": 10,
-      "C++": 10,
-      "Java": 10,
-      "Python 3": 10,
-      "Python (executado com Python 3)": 10,
-      "JavaScript": 10
-    },
-    {
-      "problema": 3301,
-      "casos": 5,
-      "C": 5,
-      "C++": 5,
-      "Java": 5,
-      "Python 3": 5,
-      "Python (executado com Python 3)": 5,
-      "JavaScript": 5
-    },
-    {
-      "problema": 3302,
-      "casos": 3,
-      "C": 3,
-      "C++": 3,
-      "Java": 3,
-      "Python 3": 3,
-      "Python (executado com Python 3)": 3,
-      "JavaScript": 3
-    },
-    {
-      "problema": 3303,
-      "casos": 3,
-      "C": 3,
-      "C++": 3,
-      "Java": 3,
-      "Python 3": 3,
-      "Python (executado com Python 3)": 3,
-      "JavaScript": 3
-    },
-    {
-      "problema": 3506,
-      "casos": 2,
-      "C": 2,
-      "C++": 2,
-      "Java": 2,
-      "Python 3": 2,
-      "Python (executado com Python 3)": 2,
-      "JavaScript": 2
-    },
-    {
-      "problema": 3507,
-      "casos": 4,
-      "C": 4,
-      "C++": 4,
-      "Java": 4,
-      "Python 3": 4,
-      "Python (executado com Python 3)": 4,
-      "JavaScript": 4
-    }
-  ],
-  "falhas": []
+  ]
 }

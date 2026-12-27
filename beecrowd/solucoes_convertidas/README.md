@@ -1,4 +1,8 @@
-# Soluções convertidas — beecrowd (Iniciante)
+# Soluções convertidas — beecrowd
+
+30 problemas em 3 lotes. Lotes 1 e 2 submetidos manualmente por Gabriel (ACs individuais não verificados). Lote 3 preparado e testado localmente. A partir do lote 2: C, C++, Java, Python 3, JavaScript e TypeScript.
+
+## Lote 1 — Iniciante
 
 Primeiro lote: 10 problemas, com uma pasta por identificador. Cada pasta tem o C++ original (cópia), C99, Java (Main.java), Python compatível com 2.7/3, Python 3 e JavaScript (Node.js, >=12). Os arquivos de código originais não foram alterados.
 
@@ -11,3 +15,24 @@ Python e Python 3 são versões da mesma linguagem e não necessariamente ganham
 ## Resultado da validação
 
 38 casos por linguagem no total, comparados com o C++ original. Todas as seis variantes passaram (Python e Python 3 executados com Python 3). Java compilado para Java 8 e executado localmente com JDK 17; C/C++ validados em Linux com GCC 14 devido a uma incompatibilidade do compilador local com os headers do SDK. Nenhuma submissão ao juiz foi feita.
+
+## Lote 2
+
+Problemas: 3416, 3454, 3468, 3488, 3520, 3526, 3527, 3534, 3535 e 3536.
+
+Cada pasta contém o C++ original, C, Java, Python 3, JavaScript e TypeScript. O primeiro lote permanece intacto. Os comentários de entrada do original são mantidos, e os nomes, a estrutura e as quebras de linha foram reaproveitados nas conversões.
+
+O programa 3535 preserva o vetor de tamanho determinado por n do C++ em C (VLA de C99); não foi inventado um limite fixo. Java usa entrada com buffer e Python lê tokens para esse problema, que tem consultas em volume. Os demais usam operações simples de entrada/saída. 3536 usa um vetor global para os quatro itens em C.
+
+## Validação
+62 casos por linguagem; todas as 6 variantes passaram na comparação local com os C++ de Gabriel. TypeScript compilado em modo strict para CommonJS/ES2018. Os testes pequenos estão nas pastas testes/; o teste de estresse de 3535 (100000 valores, 1000 consultas) está descrito no relatório. Não houve submissão automática ao beecrowd. Os limites e ACs do juiz não foram verificados para as conversões.
+
+O primeiro lote foi submetido manualmente por Gabriel.
+
+## Lote 3
+
+Problemas: 3398, 3399, 3405, 3407, 3422, 3456, 3465, 3469, 3471, 3476.
+
+65 casos por linguagem, incluindo 100000 inteiros no 3469 e valores acima de 2^53 nos problemas com long long. C usa vetor de tamanho n no 3469 como no lote 2, pois o limite do enunciado não foi confirmado. Java usa entrada com buffer somente no 3469; JavaScript e TypeScript usam BigInt onde o C++ usa long long e valores podem ultrapassar o limite de inteiros exatos de Number. Formatação de ponto flutuante verificada inclusive nos empates de arredondamento.
+
+Todas as variantes passaram localmente. C++ original preservado byte a byte. Nenhuma submissão automática. TypeScript compilado strict, CommonJS, ES2020. Os casos pequenos ficam em testes/; o stress do 3469 é descrito no relatório.
