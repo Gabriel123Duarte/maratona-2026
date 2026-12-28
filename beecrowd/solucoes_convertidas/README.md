@@ -1,6 +1,6 @@
 # Soluções convertidas — beecrowd
 
-40 problemas em 4 lotes. Lotes 1, 2 e 3 submetidos manualmente por Gabriel (ACs individuais não verificados). Lote 4 preparado e testado localmente. A partir do lote 2: C, C++, Java, Python 3, JavaScript e TypeScript.
+50 problemas em 5 lotes. Lotes 1, 2 e 3 submetidos manualmente por Gabriel (ACs individuais não verificados). Lotes 4 e 5 preparados e testados localmente. A partir do lote 2: C, C++, Java, Python 3, JavaScript e TypeScript.
 
 ## Lote 1 — Iniciante
 
@@ -43,3 +43,9 @@ Todas as variantes passaram localmente. C++ original preservado byte a byte. Nen
 Problemas: 3375, 3453, 3455, 3467, 3475, 3477, 3487, 3510, 3514, 3532.
 
 96 casos por linguagem; todas as variantes passaram na comparação local com o C++ original. 3375 e 3514 preservam a recorrência usando três posições de memória; 3453 percorre os quadrados diretamente em ordem inversa. C usa buffers dinâmicos apenas para strings sem limite confirmado; Java usa Scanner. TypeScript strict CommonJS ES2020; BigInt nos cálculos long long e arredondamento de empate para o par em 3477. Testes incluem 100000 caracteres no 3510, 100000 iterações nas DPs e valores acima de 2^53 no 3455. Nenhuma submissão automática.
+
+## Lote 5
+
+Problemas: 3195, 3305, 3307, 3315, 3408, 3472, 3478, 3496, 3498, 3518.
+
+103 casos por linguagem, todas as variantes passaram localmente. Comparação byte a byte; 3472 usa a recorrência de Josephus equivalente à remoção do vetor; 3478 tem find iterativo com compressão de caminho; C usa ordenação e busca binária em 3498 e 3305. Testes de estresse: 100000 pares/elementos/arestas e long long acima de 2^53. Limites oficiais e ACs não verificados. Nenhuma submissão automática. C++ original preservado byte a byte.
