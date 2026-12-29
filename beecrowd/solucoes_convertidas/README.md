@@ -1,6 +1,6 @@
 # Soluções convertidas — beecrowd
 
-50 problemas em 5 lotes. Lotes 1, 2 e 3 submetidos manualmente por Gabriel (ACs individuais não verificados). Lotes 4 e 5 preparados e testados localmente. A partir do lote 2: C, C++, Java, Python 3, JavaScript e TypeScript.
+61 problemas (60 em 6 lotes e 1 avulso). Lotes 1, 2, 3 e 5 submetidos manualmente por Gabriel (ACs individuais não verificados). Lote 4 preparado e testado localmente; lote 6 pronto para submissão. A partir do lote 2: C, C++, Java, Python 3, JavaScript e TypeScript.
 
 ## Lote 1 — Iniciante
 
@@ -49,3 +49,18 @@ Problemas: 3375, 3453, 3455, 3467, 3475, 3477, 3487, 3510, 3514, 3532.
 Problemas: 3195, 3305, 3307, 3315, 3408, 3472, 3478, 3496, 3498, 3518.
 
 103 casos por linguagem, todas as variantes passaram localmente. Comparação byte a byte; 3472 usa a recorrência de Josephus equivalente à remoção do vetor; 3478 tem find iterativo com compressão de caminho; C usa ordenação e busca binária em 3498 e 3305. Testes de estresse: 100000 pares/elementos/arestas e long long acima de 2^53. Limites oficiais e ACs não verificados. Nenhuma submissão automática. C++ original preservado byte a byte.
+
+
+## Lote 6
+
+Problemas: 3115, 3150, 3153, 3309, 3409, 3420, 3479, 3522, 3528, 3529.
+
+147 casos por linguagem, todas as variantes passaram localmente. Comparação byte a byte; 3409 e 3528 usam DP equivalente com memória reduzida; 3115 usa DFS iterativo; 3153 preserva a trie com representação compacta; 3522 usa ordenação de prefixos em C e BigInt em JS/TS; 3420 usa BigInt em JS/TS. Testes incluem 100000 elementos/arestas, 2000 prédios por 2000 alturas, 10000 inserções e 10000 buscas e inteiros acima de 2^53. Limites oficiais e ACs não verificados. C++ original preservado byte a byte. Nenhuma submissão automática.
+
+## Avulso — 2559
+
+26 casos por linguagem, todos passaram localmente (incluindo comparação com força bruta em casos pequenos e teste de 200000 elementos/50000 operações). Mantida a segment tree com lazy propagation, nomes, funções e comentários do original. Java, Python 3, JavaScript e TypeScript usam vetores paralelos; C usa array global de Node. Nenhuma submissão automática. Limites oficiais e ACs não verificados.
+
+**Atualização Python 3 (2559):** após TLE informado por Gabriel, otimizada a segment tree com folhas de 128 elementos e bitsets locais; compativel com Python 3.9 e superior (fallback de popcount). Comparada com a versão anterior em 3 casos salvos, 40 instâncias aleatórias e cinco cenários de estresse. Tempos locais registrados no relatório; AC ainda não verificado.
+
+**Segunda otimização Python (2559):** TLE novamente no juiz; versão baseada em blocos de 512, microblocos de 32 e campos de 28 bits processados em paralelo com inteiros grandes. 120 instâncias aleatórias, soma máxima e cinco testes com N=Q=200000 passaram; tempos no relatório. Compatível com Python 3.9; preferir Python 3.11+ para popcount nativo. AC não confirmado.

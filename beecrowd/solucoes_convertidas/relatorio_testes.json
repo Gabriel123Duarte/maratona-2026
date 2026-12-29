@@ -1,7 +1,7 @@
 {
   "descricao": "Histórico consolidado; cada lote mantém o ambiente e os resultados originais.",
-  "total_problemas": 50,
-  "total_casos_por_linguagem": 364,
+  "total_problemas": 61,
+  "total_casos_por_linguagem": 537,
   "lotes": [
     {
       "validacao": "Cada versão foi comparada com a saída do C++ original e, onde disponíveis, as saídas esperadas. Todos os casos passaram.",
@@ -685,7 +685,252 @@
         "TypeScript": "strict CommonJS ES2020"
       },
       "submissoes_automaticas": false,
-      "observacao": "Comparação byte a byte; 3472 usa a recorrência de Josephus equivalente à remoção do vetor; 3478 tem find iterativo com compressão de caminho; C usa ordenação e busca binária em 3498 e 3305. Testes de estresse: 100000 pares/elementos/arestas e long long acima de 2^53. Limites oficiais e ACs não verificados."
+      "observacao": "Comparação byte a byte; 3472 usa a recorrência de Josephus equivalente à remoção do vetor; 3478 tem find iterativo com compressão de caminho; C usa ordenação e busca binária em 3498 e 3305. Testes de estresse: 100000 pares/elementos/arestas e long long acima de 2^53. Limites oficiais e ACs não verificados.",
+      "submetido_manualmente": "Informado por Gabriel; ACs individuais não verificados"
+    },
+    {
+      "lote": 6,
+      "problemas": {
+        "3115": {
+          "sha256_original": "46d0c49b579475bacf0fdb3083a0b6021558627e2001fd1202f25a3b693881df",
+          "casos": 9,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3150": {
+          "sha256_original": "4864a4df41401419e4fcb3649ed94e8127b1e5def60c64ea802177554f3d5ff2",
+          "casos": 7,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3153": {
+          "sha256_original": "b287ef7f2f122123eda5d35a51f2201ace9a3200313f384a8f835fde68ccab6c",
+          "casos": 5,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3309": {
+          "sha256_original": "5c8ade41a2f9fe973e5d87993194f678f588586300d362474efd36fbbc943414",
+          "casos": 6,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3409": {
+          "sha256_original": "81e2e9ce3858aa39a2375a69610d34d878cc92cfcd855070cca3c45c2861bfa8",
+          "casos": 11,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3420": {
+          "sha256_original": "267a917bbf3ea7d30b57981757ab9aefa1e2cf59de518be7724f040c64c53e3f",
+          "casos": 5,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3479": {
+          "sha256_original": "3e88331db274074b7c17b79c6c6bbd19306142d7d2ffd0c51de2fd3bde46a516",
+          "casos": 72,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3522": {
+          "sha256_original": "34c719fb4da54718efdec829b725b151078f090361073c5586578a20400844a0",
+          "casos": 12,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3528": {
+          "sha256_original": "1355af16194c7ea9d8fe1f277a38e178ac7829d5d2afab30555793278bc8b739",
+          "casos": 9,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        },
+        "3529": {
+          "sha256_original": "0c8d058f2deafefa6ee949b09b8b2e1809bc5945485a4b6476ae3703718fab15",
+          "casos": 11,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        }
+      },
+      "total_casos_por_linguagem": 147,
+      "compiladores": {
+        "C": "Apple Clang C99",
+        "C++": "Apple Clang GNU++20 (shim temporário de headers)",
+        "Java": "JDK17 --release 8",
+        "Python 3": "Python 3",
+        "JavaScript": "Node.js",
+        "TypeScript": "strict CommonJS ES2020"
+      },
+      "submissoes_automaticas": false,
+      "observacao": "Comparação byte a byte; 3409 e 3528 usam DP equivalente com memória reduzida; 3115 usa DFS iterativo; 3153 preserva a trie com representação compacta; 3522 usa ordenação de prefixos em C e BigInt em JS/TS; 3420 usa BigInt em JS/TS. Testes incluem 100000 elementos/arestas, 2000 prédios por 2000 alturas, 10000 inserções e 10000 buscas e inteiros acima de 2^53. Limites oficiais e ACs não verificados."
+    }
+  ],
+  "avulsos": [
+    {
+      "lote": "avulso-2559",
+      "problemas": [
+        2559
+      ],
+      "resultados": {
+        "2559": {
+          "sha256_original": "27f7c2cedad770db851583a409b8dcea026f85995338f7a11b70e521907df488",
+          "casos": 26,
+          "resultados": {
+            "C++": "OK",
+            "C": "OK",
+            "Java": "OK",
+            "Python 3": "OK",
+            "JavaScript": "OK",
+            "TypeScript": "OK"
+          }
+        }
+      },
+      "total_casos_por_linguagem": 26,
+      "compiladores": {
+        "C": "Apple Clang C99",
+        "C++": "Apple Clang GNU++20",
+        "Java": "JDK17 --release 8",
+        "Python 3": "Python 3",
+        "JavaScript": "Node.js",
+        "TypeScript": "strict CommonJS ES2020"
+      },
+      "submissoes_automaticas": false,
+      "observacao": "Segment tree com lazy propagation, mesmas funções e composição do original; 24 casos pequenos comparados também com força bruta, uma entrada com múltiplos casos e stress de 200000 elementos/50000 operações. Limites oficiais e ACs não verificados.",
+      "otimizacao_python3": {
+        "motivo": "Gabriel reportou TLE da versão original no juiz",
+        "algoritmo": "Segment tree lazy com folhas de 128 elementos; bitsets locais para 7/13 e soma de valores comuns. Materialização amortizada das posições que se tornam comuns.",
+        "casos": "3 casos salvos, 40 instâncias aleatórias (700 operações cada), 5 testes de estresse (200000 elementos/100001 operações cada)",
+        "tempos_segundos": {
+          "mix": {
+            "antes": 2.318,
+            "depois": 1.326
+          },
+          "query": {
+            "antes": 1.505,
+            "depois": 1.103
+          },
+          "flip": {
+            "antes": 3.755,
+            "depois": 1.935
+          },
+          "remove": {
+            "antes": 2.118,
+            "depois": 1.141
+          },
+          "point": {
+            "antes": 1.279,
+            "depois": 1.612
+          }
+        },
+        "python": "Python 3.9.16 e Python 3.13.4 locais; popcount com fallback para 3.9",
+        "resultado": "Saída idêntica à versão anterior; AC não verificado.",
+        "compatibilidade": {
+          "causa": "AttributeError reproduzido com Python 3.9; traceback do juiz truncado",
+          "validacao": "3 casos salvos, 8 instâncias aleatórias e uma de 200000 elementos/100000 operações, ambas as versões do Python",
+          "tempo_stress_segundos": {
+            "3.9": 0.97,
+            "3.13": 0.788
+          }
+        }
+      },
+      "otimizacao_python3_v2": {
+        "motivo": "Segundo TLE informado por Gabriel",
+        "algoritmo": "Decomposição em blocos de 512 e microblocos de 32; inteiros grandes armazenam campos de 28 bits para soma e contadores; substituições em blocos completos são paralelas via máscaras e lazy. Consulta usa soma modular dos campos.",
+        "limites_enunciado": {
+          "N": 200000,
+          "Q": 200000,
+          "v": 1000
+        },
+        "validacao": "3 casos salvos, 120 instâncias aleatórias, soma máxima e cinco cenários com N=Q=200000; saídas coincidentes em Python 3.9 e 3.13",
+        "tempos_segundos": {
+          "mix": {
+            "anterior_py39": 4.083,
+            "nova_py39": 2.163,
+            "nova_py313": 2.194
+          },
+          "query": {
+            "anterior_py39": 2.589,
+            "nova_py39": 2.59,
+            "nova_py313": 1.317
+          },
+          "flip": {
+            "anterior_py39": 6.232,
+            "nova_py39": 3.292,
+            "nova_py313": 2.586
+          },
+          "remove": {
+            "anterior_py39": 2.44,
+            "nova_py39": 1.797,
+            "nova_py313": 1.751
+          },
+          "point": {
+            "anterior_py39": 3.569,
+            "nova_py39": 2.42,
+            "nova_py313": 1.472
+          }
+        },
+        "AC": "não verificado"
+      }
     }
   ]
 }
